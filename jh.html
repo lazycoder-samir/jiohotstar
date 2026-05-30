@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JioHotstar Cookies → Token | Live Generator</title>
+    <style>
+        :root {
+            --bg: #06060c;
+            --surface: #0e0e18;
+            --surface2: #151525;
+            --border: #202035;
+            --text: #e4e4f0;
+            --text2: #9898b0;
+            --accent: #f04e62;
+            --accent2: #ff7b42;
+            --success: #2dd4a0;
+            --warning: #f0b34e;
+            --radius: 18px;
+            --radius-sm: 12px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 20px 40px rgba(0,0,0,0.6);
+            --glow: 0 0 20px rgba(240,78,98,0.25);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            background-image: 
+                radial-gradient(ellipse at 30% 20%, rgba(240,78,98,0.08) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 60%, rgba(255,123,66,0.06) 0%, transparent 55%),
+                linear-gradient(180deg, rgba(10,10,20,0.9) 0%, #0a0a14 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: var(--text);
+            letter-spacing: 0.01em;
+        }
+        .bg-grid {
+            position: fixed; top:0; left:0; width:100%; height:100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { transform: translate(0,0); }
+            100% { transform: translate(50px,50px); }
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1100px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .logo-icon {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #fff;
+            box-shadow: var(--glow);
+        }
+        .header h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #c0c0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .badge-live {
+            background: rgba(45,212,160,0.12);
+            border: 1px solid rgba(45,212,160,0.3);
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            letter-spacing: 0.4px;
+        }
+        .badge-live .pulse-dot {
+            width: 8px; height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 1.8s infinite;
+        }
+        @keyframes pulse {
+            0%,100% { box-shadow: 0 0 0 0 rgba(45,212,160,0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(45,212,160,0); }
+        }
+
+        /* Main layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+        @media (max-width: 750px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: border 0.2s;
+        }
+        .card:hover {
+            border-color: #2a2a45;
+        }
+
+        /* Input panel */
+        .input-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            background: var(--surface2);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+            font-size: 0.8rem;
+            color: #d0d0f0;
+            resize: vertical;
+            transition: all var(--transition);
+            line-height: 1.5;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(240,78,98,0.15);
+        }
+        .quick-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .chip {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid transparent;
+            color: var(--text2);
+            transition: all var(--transition);
+            letter-spacing: 0.02em;
+        }
+        .chip:hover {
+            border-color: var(--accent);
+            background: rgba(240,78,98,0.08);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: all var(--transition);
+            letter-spacing: 0.02em;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            box-shadow: var(--glow);
+            flex: 1;
+        }
+        .btn-primary:hover {
+            filter: brightness(1.15);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(240,78,98,0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text2);
+        }
+        .btn-outline:hover {
+            border-color: #555;
+            color: #fff;
+            background: rgba(255,255,255,0.03);
+        }
+
+        /* Output panel */
+        .token-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .token-display {
+            font-family: 'SF Mono', 'Cascadia Code', monospace;
+            font-size: 0.75rem;
+            word-break: break-all;
+            color: #f0e0ff;
+            background: #0a0a16;
+            padding: 0.8rem;
+            border-radius: 8px;
+            max-height: 120px;
+            overflow-y: auto;
+            border: 1px solid #1e1e30;
+            transition: all 0.2s;
+        }
+        .token-display.generated {
+            animation: tokenReveal 0.4s ease-out;
+        }
+        @keyframes tokenReveal {
+            0% { opacity:0; transform:scale(0.98); filter:blur(4px); }
+            100% { opacity:1; transform:scale(1); filter:blur(0); }
+        }
+        .copy-group {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            display: flex;
+            gap: 0.3rem;
+        }
+        .icon-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #2a2a3a;
+            color: #c0c0d0;
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-size: 0.9rem;
+        }
+        .icon-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #555;
+            color: #fff;
+        }
+        .jwt-section {
+            margin-top: 1rem;
+            display: none;
+            animation: fadeSlide 0.3s ease;
+        }
+        .jwt-section.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity:0; transform:translateY(8px); }
+            to { opacity:1; transform:translateY(0); }
+        }
+        .jwt-payload {
+            background: #0a0a16;
+            border-radius: 8px;
+            padding: 0.8rem;
+            font-family: monospace;
+            font-size: 0.7rem;
+            white-space: pre-wrap;
+            color: #b0b0d0;
+            border: 1px solid #1e1e30;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .expiry-badge {
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-top: 0.4rem;
+        }
+        .expired { background: rgba(240,78,98,0.2); color: #f04e62; }
+        .valid { background: rgba(45,212,160,0.15); color: #2dd4a0; }
+
+        /* Cookie chips */
+        .cookie-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.8rem;
+        }
+        .cookie-chip {
+            padding: 0.25rem 0.7rem;
+            border-radius: 14px;
+            font-size: 0.65rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #222;
+            color: #888;
+            transition: 0.2s;
+        }
+        .cookie-chip.found {
+            border-color: rgba(45,212,160,0.4);
+            color: var(--success);
+            background: rgba(45,212,160,0.05);
+        }
+        .cookie-chip.missing {
+            border-color: rgba(240,78,98,0.3);
+            color: var(--accent);
+        }
+
+        /* History */
+        .history-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem 1.5rem;
+            display: none;
+            animation: fadeSlide 0.3s ease;
+        }
+        .history-panel.open {
+            display: block;
+        }
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #1a1a2a;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .history-item:hover { color: #fff; }
+        .history-token {
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-family: monospace;
+            font-size: 0.7rem;
+            color: #aaa;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            background: #1a1a2e;
+            border: 1px solid #333;
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            z-index: 999;
+            transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+            pointer-events: none;
+            backdrop-filter: blur(10px);
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast.success { border-color: var(--success); color: var(--success); }
+        .toast.error { border-color: var(--accent); color: var(--accent); }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #3a3a4a;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="toast" id="toast"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-area">
+                <div class="logo-icon">JH</div>
+                <h1>Cookies → Token Generator</h1>
+            </div>
+            <div class="badge-live">
+                <span class="pulse-dot"></span> LIVE PREVIEW
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- LEFT: Input -->
+            <div class="card input-panel">
+                <div style="font-weight:600; font-size:0.9rem; display:flex; align-items:center; gap:0.4rem;">
+                    🍪 Cookie Input
+                </div>
+                <textarea id="cookieInput" placeholder="Paste cookies here...&#10;e.g. hdntl=eyJhbGciOi...; sessionid=abc123; ..."></textarea>
+                <div class="quick-row">
+                    <span class="chip" onclick="pasteSample('full')">📋 Full Sample</span>
+                    <span class="chip" onclick="pasteSample('minimal')">⚡ Minimal</span>
+                    <span class="chip" onclick="fetchClipboard()">📎 Clipboard</span>
+                    <span class="chip" onclick="clearAll()">🗑 Clear</span>
+                </div>
+                <div style="display:flex; gap:0.5rem;">
+                    <button class="btn btn-primary" onclick="generateToken()">🔑 Generate Token</button>
+                    <button class="btn btn-outline" onclick="toggleHistory()">📜 History</button>
+                </div>
+                <div class="cookie-chips" id="cookieChips"></div>
+            </div>
+
+            <!-- RIGHT: Output -->
+            <div class="card" style="display:flex; flex-direction:column; gap:1rem;">
+                <div style="font-weight:600; font-size:0.9rem;">🎯 Live Token</div>
+                <div class="token-card" id="tokenCard">
+                    <div class="copy-group">
+                        <button class="icon-btn" title="Copy Bearer token" onclick="copyToken('bearer')">📋</button>
+                        <button class="icon-btn" title="Copy as header" onclick="copyToken('header')">📎</button>
+                        <button class="icon-btn" title="Copy cURL" onclick="copyToken('curl')">📡</button>
+                    </div>
+                    <div class="token-display" id="tokenDisplay">—</div>
+                    <div class="jwt-section" id="jwtSection">
+                        <div style="font-size:0.7rem; font-weight:600; color:var(--accent2); margin-bottom:0.4rem;">🔍 JWT Decoded</div>
+                        <div class="jwt-payload" id="jwtPayload"></div>
+                        <div id="expiryInfo"></div>
+                    </div>
+                </div>
+                <div style="font-size:0.7rem; color:var(--text2);">
+                    💡 Auto-updates as you type • <kbd>Ctrl+Enter</kbd> to force generate
+                </div>
+            </div>
+        </div>
+
+        <!-- History Panel -->
+        <div class="history-panel" id="historyPanel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <span style="font-weight:600;">📜 Recent Tokens</span>
+                <button class="chip" onclick="clearHistory()">Clear</button>
+            </div>
+            <div id="historyList"></div>
+        </div>
+
+        <div class="footer-note">
+            🔒 All processing is local • No data leaves your browser • JioHotstar Token Tool
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            // DOM elements
+            const cookieInput = document.getElementById('cookieInput');
+            const tokenDisplay = document.getElementById('tokenDisplay');
+            const jwtSection = document.getElementById('jwtSection');
+            const jwtPayload = document.getElementById('jwtPayload');
+            const expiryInfo = document.getElementById('expiryInfo');
+            const cookieChips = document.getElementById('cookieChips');
+            const historyPanel = document.getElementById('historyPanel');
+            const historyList = document.getElementById('historyList');
+            const toast = document.getElementById('toast');
+            const tokenCard = document.getElementById('tokenCard');
+
+            let currentToken = '';
+            const HISTORY_KEY = 'jiohotstar_token_history';
+            const MAX_HISTORY = 8;
+
+            // Debounce utility
+            function debounce(fn, delay) {
+                let timer;
+                return function(...args) {
+                    clearTimeout(timer);
+                    timer = setTimeout(() => fn.apply(this, args), delay);
+                };
+            }
+
+            // Toast
+            let toastTimer;
+            function showToast(msg, type='') {
+                clearTimeout(toastTimer);
+                toast.textContent = msg;
+                toast.className = `toast ${type} show`;
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+            }
+
+            // Parse cookies string to object
+            function parseCookies(str) {
+                const cookies = {};
+                if (!str || !str.trim()) return cookies;
+                const parts = str.split(/[;\n,]+/);
+                for (let part of parts) {
+                    part = part.trim();
+                    if (!part) continue;
+                    const eqIdx = part.indexOf('=');
+                    if (eqIdx === -1) continue;
+                    const key = part.substring(0, eqIdx).trim();
+                    const value = part.substring(eqIdx + 1).trim();
+                    if (key && value) cookies[key] = value;
+                }
+                return cookies;
+            }
+
+            // Priority token keys
+            const priorityKeys = ['hdntl', 'auth_token', 'jwt', 'access_token', 'xtoken', 'token'];
+
+            // Extract primary token from cookies
+            function extractPrimaryToken(cookies) {
+                for (const key of priorityKeys) {
+                    if (cookies[key] && cookies[key].length > 10) return { token: cookies[key], source: key };
+                }
+                // Fallback: any long value that looks like JWT
+                for (const [key, value] of Object.entries(cookies)) {
+                    if (value.length > 30 && (value.startsWith('eyJ') || value.includes('.') || key.toLowerCase().includes('token'))) {
+                        return { token: value, source: key };
+                    }
+                }
+                return null;
+            }
+
+            // Base64URL decode
+            function base64UrlDecode(str) {
+                str = str.replace(/-/g, '+').replace(/_/g, '/');
+                while (str.length % 4) str += '=';
+                return decodeURIComponent(escape(atob(str)));
+            }
+
+            // Decode JWT and return payload object or null
+            function decodeJWT(token) {
+                if (!token || typeof token !== 'string') return null;
+                const parts = token.split('.');
+                if (parts.length !== 3) return null;
+                try {
+                    const header = JSON.parse(base64UrlDecode(parts[0]));
+                    const payload = JSON.parse(base64UrlDecode(parts[1]));
+                    return { header, payload };
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            // Update token display, JWT info, etc.
+            function updateUI(token, sourceCookie) {
+                currentToken = token;
+                tokenDisplay.textContent = token || '—';
+                tokenDisplay.classList.add('generated');
+                setTimeout(() => tokenDisplay.classList.remove('generated'), 400);
+
+                // JWT decode
+                jwtSection.classList.remove('active');
+                expiryInfo.innerHTML = '';
+                if (token && token.startsWith('Bearer ')) {
+                    const rawToken = token.substring(7);
+                    const jwtData = decodeJWT(rawToken);
+                    if (jwtData) {
+                        jwtSection.classList.add('active');
+                        jwtPayload.textContent = JSON.stringify(jwtData.payload, null, 2);
+                        // Check expiry
+                        if (jwtData.payload.exp) {
+                            const expDate = new Date(jwtData.payload.exp * 1000);
+                            const now = new Date();
+                            const isExpired = expDate < now;
+                            const badge = document.createElement('span');
+                            badge.className = `expiry-badge ${isExpired ? 'expired' : 'valid'}`;
+                            badge.textContent = isExpired ? `⏰ Expired: ${expDate.toLocaleString()}` : `✅ Valid until: ${expDate.toLocaleString()}`;
+                            expiryInfo.appendChild(badge);
+                        }
+                    }
+                }
+            }
+
+            // Generate consolidated token
+            function buildToken(cookies, primary) {
+                const tokenData = {
+                    generated: new Date().toISOString(),
+                    source: primary ? primary.source : 'none',
+                    supplementary: {}
+                };
+                for (const [k, v] of Object.entries(cookies)) {
+                    if (k !== (primary ? primary.source : '')) tokenData.supplementary[k] = v;
+                }
+                if (primary) {
+                    if (primary.token.split('.').length === 3 && primary.token.startsWith('eyJ')) {
+                        return 'Bearer ' + primary.token;
+                    } else {
+                        return 'Bearer ' + btoa(unescape(encodeURIComponent(JSON.stringify(tokenData))));
+                    }
+                } else {
+                    return 'Bearer ' + btoa(unescape(encodeURIComponent(JSON.stringify(tokenData))));
+                }
+            }
+
+            // Update cookie chips
+            function updateChips(cookies, primarySource) {
+                const important = ['hdntl', 'sessionid', 'csrf_token', 'auth_token', 'jwt', 'access_token', 'device_id'];
+                cookieChips.innerHTML = '';
+                for (const name of important) {
+                    const chip = document.createElement('span');
+                    chip.className = 'cookie-chip ' + (cookies[name] ? 'found' : 'missing');
+                    chip.textContent = (cookies[name] ? '✓ ' : '✗ ') + name;
+                    if (name === primarySource) chip.style.borderColor = 'var(--accent2)';
+                    cookieChips.appendChild(chip);
+                }
+            }
+
+            // Save to history
+            function saveToHistory(token, source) {
+                let history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+                history.unshift({ token, source, timestamp: Date.now() });
+                if (history.length > MAX_HISTORY) history.pop();
+                localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+                renderHistory();
+            }
+
+            function renderHistory() {
+                const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+                historyList.innerHTML = history.length ? '' : '<div style="color:#555; font-size:0.8rem;">No history yet</div>';
+                history.forEach((item, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'history-item';
+                    div.innerHTML = `
+                        <span style="color:#ccc;">${new Date(item.timestamp).toLocaleTimeString()}</span>
+                        <span class="history-token" title="${item.token}">${item.token.substring(0,60)}…</span>
+                        <span style="color:var(--accent2); font-size:0.65rem;">${item.source || 'auto'}</span>
+                    `;
+                    div.onclick = () => {
+                        cookieInput.value = ''; // doesn't restore original cookies, but can be improved
+                        updateUI(item.token, item.source);
+                        showToast('📋 Token loaded from history', 'success');
+                    };
+                    historyList.appendChild(div);
+                });
+            }
+
+            function clearHistory() {
+                localStorage.removeItem(HISTORY_KEY);
+                renderHistory();
+                showToast('History cleared', '');
+            }
+
+            function toggleHistory() {
+                historyPanel.classList.toggle('open');
+                if (historyPanel.classList.contains('open')) renderHistory();
+            }
+
+            // Core process
+            function processCookies() {
+                const raw = cookieInput.value.trim();
+                if (!raw) {
+                    updateUI('—', null);
+                    cookieChips.innerHTML = '';
+                    jwtSection.classList.remove('active');
+                    return;
+                }
+                const cookies = parseCookies(raw);
+                const primary = extractPrimaryToken(cookies);
+                const token = buildToken(cookies, primary);
+                updateUI(token, primary ? primary.source : null);
+                updateChips(cookies, primary ? primary.source : null);
+                if (primary) saveToHistory(token, primary.source);
+            }
+
+            const debouncedProcess = debounce(processCookies, 350);
+
+            cookieInput.addEventListener('input', debouncedProcess);
+            cookieInput.addEventListener('paste', () => setTimeout(processCookies, 100));
+
+            // Manual generate
+            window.generateToken = () => {
+                processCookies();
+                showToast('🔑 Token generated', 'success');
+            };
+
+            // Copy functions
+            window.copyToken = (mode) => {
+                if (!currentToken) return showToast('⚠️ No token to copy', 'error');
+                let copyText = currentToken;
+                if (mode === 'header') copyText = `Authorization: ${currentToken}`;
+                else if (mode === 'curl') copyText = `curl -H "Authorization: ${currentToken}" https://api.hotstar.com`;
+                navigator.clipboard.writeText(copyText).then(() => {
+                    showToast('📋 Copied!', 'success');
+                }).catch(() => showToast('Copy failed', 'error'));
+            };
+
+            window.pasteSample = (type) => {
+                const samples = {
+                    full: 'hdntl=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Ikppb0hvdHN0YXIgVXNlciIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjoxNzE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c; sessionid=sess_abc123; csrf_token=csrf_789; device_id=dev_001',
+                    minimal: 'hdntl=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MjQyIn0.abc; sessionid=sess_xyz'
+                };
+                cookieInput.value = samples[type] || '';
+                cookieInput.dispatchEvent(new Event('input'));
+                showToast('📋 Sample loaded', 'success');
+            };
+
+            window.fetchClipboard = async () => {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    if (text.trim()) {
+                        cookieInput.value = text.trim();
+                        cookieInput.dispatchEvent(new Event('input'));
+                        showToast('📎 Pasted from clipboard', 'success');
+                    } else showToast('⚠️ Clipboard empty', 'error');
+                } catch { showToast('⚠️ Cannot access clipboard', 'error'); }
+            };
+
+            window.clearAll = () => {
+                cookieInput.value = '';
+                cookieInput.dispatchEvent(new Event('input'));
+                showToast('🗑 Cleared', '');
+            };
+
+            window.toggleHistory = toggleHistory;
+            window.clearHistory = clearHistory;
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    processCookies();
+                    showToast('🔑 Token generated', 'success');
+                }
+            });
+
+            // Initial history render
+            renderHistory();
+        })();
+    </script>
+</body>
+</html>
